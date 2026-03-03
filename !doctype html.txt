@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L'AMOUR OUF — Réservation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-blue"></span>
+      <span class="brand-name">CinéRéserv</span>
+    </div>
+    <nav class="nav">
+      <a href="#synopsis">Synopsis</a>
+      <a href="#infos">Infos</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-left">
+        <div class="badge">Séance unique</div>
+        <h1 class="title">L’AMOUR OUF</h1>
+        <p class="subtitle">Réserve ta place en quelques secondes.</p>
+
+        <div class="info-row" id="infos">
+          <div class="pill">
+            <span class="pill-label">Date</span>
+            <span class="pill-value">7 mai</span>
+          </div>
+          <div class="pill">
+            <span class="pill-label">Heure</span>
+            <span class="pill-value">00:00</span>
+          </div>
+          <div class="pill">
+            <span class="pill-label">Salle</span>
+            <span class="pill-value">01</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="reserver.html">
+            Réservez votre place
+          </a>
+          <button class="btn btn-ghost" type="button" id="trailerBtn">
+            Voir la bande-annonce
+          </button>
+        </div>
+
+        <p class="note" id="synopsis">
+          Un film de Gilles Lellouche. Entre passion et vertige, une histoire d’amour intense.
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <div class="poster-card">
+          <img
+            class="poster"
+            src="poster.webp"
+            alt="Affiche du film L'Amour Ouf"
+            onerror="this.src='https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=900&q=80';"
+          />
+          <div class="poster-glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Comment ça marche ?</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Clique sur “Réservez votre place”.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Choisis ton siège sur le plan.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Confirme, et c’est bon ✅</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- mini modal bande-annonce -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalClose"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Bande-annonce">
+      <div class="modal-top">
+        <strong>Bande-annonce</strong>
+        <button class="x" id="modalX" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="video-fake">
+          <div class="play">▶</div>
+          <p>Intègre ici une vraie vidéo YouTube si tu veux.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

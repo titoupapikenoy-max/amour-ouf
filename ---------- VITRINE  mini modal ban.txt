@@ -1,0 +1,139 @@
+// ---------- VITRINE : mini modal bande-annonce ----------
+(() => {
+  const trailerBtn = document.getElementById("trailerBtn");
+  const modal = document.getElementById("modal");
+  const modalClose = document.getElementById("modalClose");
+  const modalX = document.getElementById("modalX");
+
+  if (!trailerBtn || !modal) return;
+
+  const open = () => {
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+  };
+  const close = () => {
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+  };
+
+  trailerBtn.addEventListener("click", open);
+  modalClose?.addEventListener("click", close);
+  modalX?.addEventListener("click", close);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+  });
+})();
+
+
+// ---------- RESERVATION : plan de salle ----------
+(() => {
+  const seatArea = document.getElementById("seatArea");
+  if (!seatArea) return;
+
+  const chosenSeatEl = document.getElementById("chosenSeat");
+  const confirmBtn = document.getElementById("confirmBtn");
+  const success = document.getElementById("success");
+  const ticketSeat = document.getElementById("ticketSeat");
+  const resetBtn = document.getElementById("resetBtn");
+
+  // Réglages salle
+  const rows = ["A","B","C","D","E","F","G","H"]; // 8 rangées
+  const cols = 12; // 12 sièges par rangée
+
+  // Sièges déjà pris (exemple)
+  const taken = new Set([
+    "A3","A4","B7","C2","C3","D10","E5","F6","G1","G2","H11"
+  ]);
+
+  // Option : mémoriser les prises dans le navigateur (persistant)
+  const storageKey = "lamour-ouf-taken";
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    stored.forEach(s => taken.add(s));
+  } catch {}
+
+  let selected = null;
+
+  function render() {
+    seatArea.innerHTML = "";
+
+    rows.forEach((r) => {
+      const row = document.createElement("div");
+      row.className = "row";
+
+      const label = document.createElement("div");
+      label.className = "row-label";
+      label.textContent = r;
+      row.appendChild(label);
+
+      for (let c = 1; c <= cols; c++) {
+        const id = `${r}${c}`;
+        const seat = document.createElement("button");
+        seat.className = "seat";
+        seat.type = "button";
+        seat.setAttribute("aria-label", `Siège ${id}`);
+        seat.dataset.seatId = id;
+        seat.textContent = c;
+
+        if (taken.has(id)) {
+          seat.classList.add("taken");
+          seat.disabled = true;
+        }
+
+        if (selected === id) {
+          seat.classList.add("selected");
+        }
+
+        seat.addEventListener("click", () => {
+          // un seul siège à la fois
+          selected = id;
+          chosenSeatEl.textContent = id;
+          confirmBtn.disabled = false;
+          render();
+        });
+
+        row.appendChild(seat);
+      }
+
+      seatArea.appendChild(row);
+    });
+  }
+
+  function confirm() {
+    if (!selected) return;
+
+    // Marquer comme pris
+    taken.add(selected);
+    // Persister
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(Array.from(taken)));
+    } catch {}
+
+    ticketSeat.textContent = selected;
+
+    // UI
+    success.hidden = false;
+    confirmBtn.disabled = true;
+
+    // On bloque la sélection après confirmation (simple)
+    selected = null;
+    chosenSeatEl.textContent = "—";
+    render();
+    success.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function reset() {
+    // Revenir au choix sans vider les places prises
+    success.hidden = true;
+    selected = null;
+    chosenSeatEl.textContent = "Aucune";
+    confirmBtn.disabled = true;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    render();
+  }
+
+  confirmBtn.addEventListener("click", confirm);
+  resetBtn?.addEventListener("click", reset);
+
+  render();
+})();

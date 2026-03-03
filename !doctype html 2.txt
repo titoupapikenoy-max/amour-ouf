@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Choisir sa place — L'AMOUR OUF</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-blue"></span>
+      <span class="brand-name">CinéRéserv</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Retour</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="panel panel-tight">
+      <div class="panel-head">
+        <div>
+          <h1 class="title-sm">Choisis ta place</h1>
+          <p class="subtitle-sm">Séance <strong>7 mai — 00:00</strong> • Salle 01</p>
+        </div>
+        <div class="legend">
+          <span class="leg"><span class="seat demo available"></span> Libre</span>
+          <span class="leg"><span class="seat demo selected"></span> Sélection</span>
+          <span class="leg"><span class="seat demo taken"></span> Pris</span>
+        </div>
+      </div>
+
+      <div class="screen">ÉCRAN</div>
+
+      <div class="seat-area" id="seatArea" aria-label="Plan de salle"></div>
+
+      <div class="checkout">
+        <div class="summary">
+          <div class="sum-line">
+            <span>Ta place</span>
+            <strong id="chosenSeat">Aucune</strong>
+          </div>
+          <div class="sum-line">
+            <span>Prix</span>
+            <strong>9,90 €</strong>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="confirmBtn" disabled>
+          Confirmer la réservation
+        </button>
+      </div>
+    </section>
+
+    <section class="panel" id="success" hidden>
+      <h2>✅ Réservation confirmée</h2>
+      <p>
+        C’est bon ! Ta place <strong id="ticketSeat"></strong> est réservée pour le
+        <strong>7 mai à 00:00</strong>.
+      </p>
+      <div class="actions">
+        <a class="btn btn-ghost" href="index.html">Retour à la vitrine</a>
+        <button class="btn btn-primary" id="resetBtn">Réserver une autre place</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
